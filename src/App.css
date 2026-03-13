@@ -1,0 +1,962 @@
+/* ========== Variáveis do tema ========== */
+.ps {
+  --ps-bg: #0a101b;
+  --ps-bg-soft: #0f1623;
+  --ps-surface: rgba(15, 22, 35, 0.6);
+  --ps-border-subtle: rgba(255, 255, 255, 0.06);
+  --ps-label: #9ca3af;
+  --ps-label-bright: #d1d5db;
+  --ps-glow: 0 0 20px -4px var(--card-color);
+  --ps-glow-strong: 0 0 28px -2px var(--card-color);
+  --ps-font: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* ========== Container principal ========== */
+.ps {
+  box-sizing: border-box;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--ps-bg);
+  background-image:
+    radial-gradient(ellipse 120% 80% at 50% -20%, rgba(59, 130, 246, 0.06), transparent 50%),
+    radial-gradient(ellipse 80% 50% at 100% 50%, rgba(139, 92, 246, 0.04), transparent 45%),
+    radial-gradient(ellipse 60% 40% at 0% 100%, rgba(34, 197, 94, 0.03), transparent 40%);
+  padding: 24px 32px 16px;
+  font-family: var(--ps-font);
+}
+
+@media (max-width: 768px) {
+  .ps {
+    min-height: auto;
+    height: auto;
+    overflow: auto;
+    padding: 16px 16px 12px;
+  }
+}
+
+/* ========== Cabeçalho / Título ========== */
+.ps-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.ps-header-logo img {
+  display: block;
+  max-width: 68px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.5));
+}
+
+@media (max-width: 768px) {
+  .ps-header {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .ps-header-logo img {
+    max-width: 42px;
+  }
+}
+
+.ps-header > .ps-title {
+  margin: 0;
+}
+
+/* ========== Título ========== */
+.ps-title {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  margin: 0 0 20px;
+  text-align: left;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.ps-title-small {
+  font-size: clamp(0.65rem, 1.1vw, 0.8rem);
+  font-weight: 600;
+  color: #F0B33B;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  display: inline-block;
+}
+
+.ps-title-main {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+  letter-spacing: -0.04em;
+}
+
+/* ========== Grid ========== */
+.ps-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px 16px;
+}
+
+.ps-grid--single {
+  grid-template-columns: 1fr;
+}
+
+.ps-single-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-height: 100%;
+  position: relative;
+}
+
+/* ========== Colunas ========== */
+.ps-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+}
+
+.ps-col .ps-card {
+  flex: 0 0 auto;
+}
+
+.ps-col .ps-card--tall {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ps-col .ps-card--tall .ps-card-title {
+  font-size: clamp(1.3rem, 2.6vw, 1.85rem);
+  letter-spacing: -0.02em;
+}
+
+/* Coluna 3 sub-grid */
+.ps-col--compact {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  grid-template-rows: auto auto 1fr;
+  gap: 14px;
+  align-content: stretch;
+}
+
+.ps-col--compact .ps-card:nth-child(1) { grid-row: 1; grid-column: 1; }
+.ps-col--compact .ps-card:nth-child(2) { grid-row: 1; grid-column: 2; }
+.ps-col--compact .ps-add { grid-row: 1; grid-column: 3; align-self: stretch; min-width: 48px; }
+.ps-col--compact .ps-card.ps-card--wide-row { grid-row: 2; grid-column: 1 / -1; }
+.ps-col--compact .ps-card:nth-child(5) { grid-row: 3; grid-column: 1; }
+.ps-col--compact .ps-card:nth-child(6) { grid-row: 3; grid-column: 2; }
+
+@media (max-width: 768px) {
+  .ps-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ps-col {
+    width: 100%;
+  }
+
+  .ps-col--compact {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ps-row-top,
+  .ps-row-middle,
+  .ps-row-bottom {
+    min-height: auto;
+  }
+}
+
+/* ========== Cartões ========== */
+.ps-card {
+  --card-color: #374151;
+  background: var(--ps-surface);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--card-color);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  text-align: left;
+  min-height: 0;
+  box-shadow:
+    var(--ps-glow),
+    0 1px 0 0 var(--ps-border-subtle) inset;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
+}
+
+.ps-card:hover {
+  box-shadow:
+    var(--ps-glow-strong),
+    0 1px 0 0 var(--ps-border-subtle) inset;
+  border-color: color-mix(in srgb, var(--card-color) 90%, white);
+  transform: translateY(-1px);
+}
+
+/* ========== Cartão PDco's (estilo da imagem) ========== */
+.ps-card--pdcos {
+  background: #1a1b29;
+  border: 1px solid rgba(180, 155, 110, 0.45);
+  border-radius: 20px;
+  padding: 20px 24px 24px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow:
+    0 0 0 1px rgba(180, 155, 110, 0.08) inset,
+    0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.ps-card--pdcos:hover {
+  border-color: rgba(200, 175, 130, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(180, 155, 110, 0.12) inset,
+    0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.ps-card--pdcos .ps-card-label {
+  color: #a89b82;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+
+.ps-card--pdcos .ps-card-title {
+  color: #e8b84c;
+  font-size: clamp(2.5rem, 4.8vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+}
+
+/* ========== Cartão P.AA (estilo da imagem) ========== */
+.ps-card--paa {
+  background: #0e1619;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 20px;
+  padding: 20px 24px 24px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.15) inset,
+    0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.ps-card--paa:hover {
+  border-color: rgba(93, 193, 185, 0.2);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.12) inset,
+    0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.ps-card--paa .ps-card-label {
+  color: #5dd3cc;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  margin-bottom: 14px;
+}
+
+.ps-card--paa .ps-card-title {
+  color: #5dd3cc;
+  font-size: clamp(2.5rem, 4.8vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+}
+
+/* ========== Cartão Business Intelligence (estilo da imagem) ========== */
+.ps-card--bi {
+  background: #14161c;
+  border: 1px solid rgba(255, 71, 110, 0.35);
+  border-radius: 20px;
+  padding: 20px 24px 24px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.12) inset,
+    0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.ps-card--bi:hover {
+  border-color: rgba(255, 71, 110, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.1) inset,
+    0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.ps-card--bi .ps-card-label {
+  color: #d96a85;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  margin-bottom: 14px;
+}
+
+.ps-card--bi .ps-card-title {
+  color: #ff476e;
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+  line-height: 1.2;
+}
+
+/* ========== Cartão Orçamentos Projectos (estilo da imagem) ========== */
+.ps-card--orcamentos {
+  background: #14161c;
+  border: 1px solid rgba(105, 240, 174, 0.35);
+  border-radius: 20px;
+  padding: 20px 24px 24px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.12) inset,
+    0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.ps-card--orcamentos:hover {
+  border-color: rgba(105, 240, 174, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.1) inset,
+    0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.ps-card--orcamentos .ps-card-label {
+  color: #7dd4ad;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  margin-bottom: 14px;
+  line-height: 1.35;
+}
+
+.ps-card--orcamentos .ps-card-title {
+  color: #69f0ae;
+  font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+  line-height: 1.2;
+}
+
+/* ========== Cartão Pi-OM (estilo da imagem) ========== */
+.ps-card--piom {
+  background: #0f1218;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 20px 24px 24px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15) inset;
+}
+
+.ps-card--piom:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.ps-card--piom .ps-card-label {
+  color: #9ca3af;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  margin-bottom: 14px;
+}
+
+.ps-card--piom .ps-card-title {
+  color: #ffffff;
+  font-size: clamp(2.5rem, 4.8vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+  text-transform: uppercase;
+}
+
+/* ========== Cartão Logística (estilo da imagem) ========== */
+.ps-card--logistica {
+  background: #0f1218;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 20px 24px 24px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15) inset;
+}
+
+.ps-card--logistica:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.ps-card--logistica .ps-card-label {
+  color: #f0b33b;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.ps-card-body--two-col {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ps-card-body-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.ps-card--logistica .ps-card-title {
+  color: #ffffff;
+  font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+  font-weight: 800;
+  margin-top: 0;
+  margin-bottom: 4px;
+}
+
+.ps-card--logistica .ps-card-sub {
+  color: #f0b33b;
+  font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+  font-weight: 800;
+  margin: 0;
+}
+
+.ps-card--logistica .ps-card-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.6rem;
+  color: #9ca3af;
+  text-align: right;
+  line-height: 1.7;
+  flex-shrink: 0;
+}
+
+.ps-card--logistica .ps-card-list li {
+  text-transform: capitalize;
+}
+
+/* ========== Cartão Cyber Security (estilo da imagem) ========== */
+.ps-card--cyber {
+  background: #0f1218;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 20px 24px 24px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15) inset;
+}
+
+.ps-card--cyber:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.ps-card--cyber .ps-card-label {
+  color: #9ca3af;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  margin-bottom: 14px;
+}
+
+.ps-card--cyber .ps-card-title {
+  color: #ffffff;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-top: 0;
+  line-height: 1.3;
+}
+
+.ps-card-label {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--ps-label);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.ps-card:hover .ps-card-label {
+  color: var(--ps-label-bright);
+}
+
+.ps-card-title {
+  font-size: clamp(0.9rem, 1.25vw, 1.1rem);
+  font-weight: 700;
+  color: var(--card-color);
+  margin: 0;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  transition: color 0.2s ease;
+}
+
+.ps-card-title--white {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.ps-card-sub {
+  font-size: clamp(0.78rem, 1vw, 0.92rem);
+  font-weight: 700;
+  color: var(--card-color);
+  margin: 4px 0 0;
+  line-height: 1.3;
+  transition: color 0.2s ease;
+}
+
+.ps-card-list {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  font-size: 0.65rem;
+  color: var(--ps-label);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+
+.ps-card:hover .ps-card-list {
+  color: var(--ps-label-bright);
+}
+
+/* ========== Botão + ========== */
+.ps-add {
+  background: var(--ps-surface);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  min-height: 0;
+  box-shadow: 0 1px 0 0 var(--ps-border-subtle) inset;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.2s ease;
+}
+
+.ps-add:hover {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 0 20px -4px rgba(255, 255, 255, 0.25),
+    0 1px 0 0 var(--ps-border-subtle) inset;
+  transform: translateY(-1px);
+}
+
+.ps-add:active {
+  transform: translateY(0);
+}
+
+/* ========== Footer ========== */
+.ps-footer {
+  flex-shrink: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 12px 44px 8px 0;
+  border-top: 1px solid var(--ps-border-subtle);
+  margin-top: 6px;
+}
+
+.ps-footer-marquee {
+  flex: 1;
+  overflow: hidden;
+}
+
+.ps-footer-marquee-inner {
+  display: inline-flex;
+  gap: 64px;
+  font-size: 0.58rem;
+  font-weight: 500;
+  color: var(--ps-label);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  animation: ps-marquee 40s linear infinite;
+}
+
+.ps-footer-references {
+  color: #F0B33B;
+  font-weight: 700;
+}
+
+.ps-footer-logo {
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: var(--ps-bg-soft);
+  color: #ffffff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: -0.08em;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ps-footer-logo:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 16px -2px rgba(255, 255, 255, 0.15);
+}
+
+.ps-footer-logo span:first-child {
+  margin-right: -1px;
+}
+
+@keyframes ps-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* ========== Alturas por linha (para aproximar da arte) ========== */
+.ps-row-top {
+  min-height: 112px;
+}
+
+.ps-row-middle {
+  min-height: 148px;
+}
+
+.ps-row-bottom {
+  min-height: 112px;
+}
+
+.ps-add.ps-row-top {
+  height: 100%;
+}
+
+/* ========== Linha inferior: Contractos, Saúde, TICKECTS, App Mobile ========== */
+.ps-card--contractos {
+  background: #14161c;
+  border: 1px solid rgba(255, 71, 110, 0.35);
+  border-radius: 20px;
+  padding: 20px 24px 24px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15) inset;
+}
+
+.ps-card--contractos .ps-card-label {
+  color: #ff6a8a;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+
+.ps-card--contractos .ps-card-title {
+  color: #ff476e;
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+  line-height: 1.2;
+}
+
+.ps-card--saude {
+  background: #241b14;
+  border: 1px solid rgba(250, 184, 92, 0.4);
+  border-radius: 20px;
+  padding: 20px 24px 24px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15) inset;
+}
+
+.ps-card--saude .ps-card-label {
+  color: #fbbf77;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+
+.ps-card--saude .ps-card-title {
+  color: #fbbf77;
+  font-size: clamp(1.1rem, 1.9vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+  line-height: 1.2;
+}
+
+.ps-card--tickets {
+  background: #0f1218;
+  border: 1px solid rgba(105, 240, 174, 0.35);
+  border-radius: 20px;
+  padding: 20px 24px 24px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15) inset;
+}
+
+.ps-card--tickets .ps-card-label {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(93, 211, 204, 0.18);
+  color: #7dd4ad;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+
+.ps-card--tickets .ps-card-title {
+  color: #69f0ae;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+}
+
+.ps-card--appmobile {
+  background: #0f1218;
+  border: 1px solid rgba(250, 184, 92, 0.4);
+  border-radius: 20px;
+  padding: 20px 24px 24px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15) inset;
+}
+
+.ps-card--appmobile .ps-card-label {
+  color: #fbbf77;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+
+.ps-card--appmobile .ps-card-title {
+  color: #f59e0b;
+  font-size: clamp(1.1rem, 1.9vw, 1.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+  line-height: 1.2;
+}
+
+/* ========== Interação / overlay ========== */
+.ps-card--clickable {
+  cursor: pointer;
+}
+
+/* ========== Popup modal ========== */
+.ps-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+  animation: ps-popup-fade-in 0.2s ease-out;
+}
+
+@keyframes ps-popup-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.ps-popup-inner {
+  position: relative;
+  width: 100%;
+  max-width: min(840px, 96vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 36px 48px 44px;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background:
+    radial-gradient(circle at top left, color-mix(in srgb, var(--card-color) 35%, transparent), transparent 55%),
+    radial-gradient(circle at bottom right, color-mix(in srgb, var(--card-color) 22%, transparent), transparent 55%),
+    linear-gradient(135deg, #020617 0%, #020617 36%, #020617 100%);
+  box-shadow:
+    0 0 0 1px rgba(15, 23, 42, 0.9) inset,
+    var(--ps-glow-strong),
+    0 26px 60px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  animation: ps-popup-scale-in 0.25s ease-out;
+}
+
+@keyframes ps-popup-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ps-popup-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--ps-label-bright);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+
+.ps-popup-close:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.ps-popup-close span {
+  display: block;
+  width: 16px;
+  height: 16px;
+  position: relative;
+}
+
+.ps-popup-close span::before,
+.ps-popup-close span::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18px;
+  height: 2px;
+  background: currentColor;
+  border-radius: 1px;
+}
+
+.ps-popup-close span::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.ps-popup-close span::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.ps-popup-inner .ps-card-label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.95);
+}
+
+.ps-popup-inner .ps-card-title {
+  margin-bottom: 16px;
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  letter-spacing: -0.03em;
+  color: #f9fafb;
+  text-shadow: 0 18px 45px rgba(15, 23, 42, 0.9);
+}
+
+.ps-popup-inner .ps-card-description {
+  margin-top: 0;
+  max-width: none;
+}
+
+.ps-popup-inner .ps-card-description p + p {
+  margin-top: 0.55rem;
+}
+
+@media (max-width: 768px) {
+  .ps-popup {
+    padding: 16px;
+    align-items: flex-start;
+    padding-top: 48px;
+  }
+  .ps-popup-inner {
+    max-height: calc(100vh - 64px);
+    padding: 24px 20px 28px;
+  }
+  .ps-popup-close {
+    top: 12px;
+    right: 12px;
+  }
+}
+
+.ps-card-description {
+  margin-top: 12px;
+  max-width: 52ch;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ps-label-bright);
+}
+
+@keyframes ps-zoom-in {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
